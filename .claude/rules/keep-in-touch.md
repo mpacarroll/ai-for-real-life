@@ -10,5 +10,5 @@ paths:
 - Voice is guilt-free: no streaks, no "overdue" counts, no red badges. Every reminder carries a reason string.
 - Draft openers are deterministic templates. No model calls, no send links, no contact scraping.
 - Demo data is synthetic only (`tool/fixtures.js`, `demo: true`, never exported).
-- `?today=YYYY-MM-DD` pins the date for demos and the Playwright test. Test: `cd tool && node --test`.
+- `?today=YYYY-MM-DD` pins the date for demos and the Playwright test. Test: `npm test` at the repo root (needs `npm install` once for axe-core), or `cd tool && node --test` for the tool alone.
 - Contacts import reads only names and dates from a user-chosen .vcf. Never read or store phone, email, address, photo or notes. Calendar exports carry names and labels, never notes.

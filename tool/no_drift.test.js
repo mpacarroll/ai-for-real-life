@@ -6,9 +6,9 @@ const path = require("node:path");
 
 const html = fs.readFileSync(path.join(__dirname, "index.html"), "utf8");
 
-test("index.html loads keepintouch.js, interop.js, fixtures.js and app.js, in that order", () => {
+test("index.html loads keepintouch.js, interop.js, fixtures.js, app.js and the shared shell, in that order", () => {
   const srcs = [...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map((m) => m[1]);
-  assert.deepStrictEqual(srcs, ["keepintouch.js", "interop.js", "fixtures.js", "app.js"]);
+  assert.deepStrictEqual(srcs, ["keepintouch.js", "interop.js", "fixtures.js", "app.js", "../assets/mc-shell.js"]);
 });
 
 test("index.html carries no inline copy of the core", () => {

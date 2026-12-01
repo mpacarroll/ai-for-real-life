@@ -41,3 +41,11 @@ Durable, repo-specific context lives here and in `.claude/rules/`. Architecture 
 In-flight task state is separate: it lives in `.claude/state/handoff.md`, written by any session that stops mid-task (the injected Coordination rules make this automatic) and injected into the next session by the plugin's SessionStart hook. Durable facts here, current-task state there.
 
 <!-- repo-knowledge: content below this line is preserved by sync-repo.sh -->
+
+## Shared tool shell (hq#1730, 2026-12-01)
+
+- Every page loads `assets/mc-shell.js` (the newsletter form, the only copy of the subscribe endpoint) as its last script. Tool pages also link `assets/mc-shell.css` (fonts, tokens, top bar, intro, tabs, controls, buttons, newsletter block, footer) before their own `<style>`, and keep only tool-specific CSS inline. Never paste the shell back into a page; `tests/shell.test.js` fails on an inline copy.
+- A new tool page goes in `TOOLS` in `tests/shell.test.js` and `STATES` in `tests/a11y.e2e.test.js`.
+- `tests/a11y.e2e.test.js` runs axe-core on every page and tab at 390 and 1280 pixels, light and dark, and fails on any violation. Fix the page, never the test. Pages keep one `<main>`, one `h1`, and headings that step down one level at a time (tab panels carry a visually hidden `h2`).
+- The home page keeps its older green and gold look on purpose; moving it to the shell's look is a design call for Michael.
+- `npm test` at the root runs everything (`npm install` once for axe-core, the only dev dependency).
