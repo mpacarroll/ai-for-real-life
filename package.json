@@ -1,0 +1,14 @@
+{
+  "name": "ai-for-real-life",
+  "private": true,
+  "description": "Mick Cairn's life-systems site: the Keep in Touch tool and the skills library. Static, no runtime dependencies.",
+  "scripts": {
+    "test": "node --test",
+    "test:unit": "node --test --test-skip-pattern=browser",
+    "test:a11y": "node --test tests/a11y.e2e.test.js"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "axe-core": "4.10.3"
+  }
+}
