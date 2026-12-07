@@ -187,7 +187,7 @@
     for (const day of plan.days) {
       if (!day.items.length) continue;
       kids.push(el("section", { class: "day" },
-        el("h4", { text: day.label }),
+        el("h3", { text: day.label }),
         day.items.map((it) => el("article", { class: "item", "data-person": it.id },
           el("div", { class: "item-head" },
             el("b", { text: it.name }),

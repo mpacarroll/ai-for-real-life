@@ -53,7 +53,7 @@
   .card:hover{border-left-color:var(--green)}
   .mc-cta{margin:34px 0 8px;padding:20px 22px;background:var(--card);border:1px solid var(--line);
     border-left:3px solid var(--gold);border-radius:12px}
-  .mc-cta h3{font-family:var(--serif);font-size:1.15rem;margin:0 0 4px;color:var(--green)}
+  .mc-cta h2{font-family:var(--serif);font-size:1.15rem;margin:0 0 4px;color:var(--green)}
   .mc-cta p{margin:0 0 12px;color:var(--muted);font-size:.94rem}
   .mc-form{display:flex;gap:8px;flex-wrap:wrap;margin:0}
   .mc-form input[type=email]{flex:1;min-width:200px;padding:11px;border:1.5px solid var(--line);
@@ -72,8 +72,9 @@
 <body>
 <div class="band"></div>
 <div class="wrap">
+<main id="main">
   <header>
-    <svg class="logo" viewBox="0 0 160 100" width="120" height="75" role="img" aria-label="M — Fair Dinkum AI">
+    <svg class="logo" viewBox="0 0 160 100" width="120" height="75" role="img" aria-label="Mick's Fair Dinkum AI">
       <text x="80" y="54" font-family="var(--serif)" font-size="60" font-weight="700" fill="var(--green)" text-anchor="middle">M</text>
       <line x1="59" y1="66" x2="101" y2="66" stroke="var(--green)" stroke-width="3.4" stroke-linecap="round"/>
       <text x="49" y="90" font-family="var(--serif)" font-size="12" font-weight="700" fill="var(--gold-bright)" text-anchor="start">&gt;</text>
@@ -87,8 +88,8 @@
   <a class="cta" href="tool/">Open Keep in Touch</a>
   <p class="free">Free. No sign-up needed to use it, and nothing to install.</p>
 
-  <section class="mc-cta">
-    <h3>One useful thing a week</h3>
+  <section class="mc-cta" aria-labelledby="mc-cta-h">
+    <h2 id="mc-cta-h">One useful thing a week</h2>
     <p>Free tools and plain-language AI. No hype, nothing to sell you first.</p>
     <form class="mc-form" data-source="keep-in-touch-home" novalidate>
       <input type="email" name="email" placeholder="you@example.com" aria-label="Your email address" required>
@@ -106,32 +107,12 @@
     <a class="card" href="https://mpacarroll.github.io/ai-travel-planner/tool/">Trip Planner</a>
     <a class="card" href="https://mpacarroll.github.io/ai-reflection-companion/tool/">Sounding Board</a>
   </div>
-
+</main>
   <footer>
     Made by Mick Cairn. Free tools, plain-language AI, no hype.
     <a href="https://mpacarroll.github.io/ai-mick/">See everything &rarr;</a>
   </footer>
 </div>
-<script>
-(function(){
-  var f=document.querySelector('.mc-form'); if(!f) return;
-  f.addEventListener('submit',function(e){
-    e.preventDefault();
-    var msg=f.querySelector('.mc-msg'), btn=f.querySelector('button');
-    var email=(f.email.value||'').trim();
-    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ msg.textContent='Please enter a valid email.'; return; }
-    if(f.website.value){ msg.textContent='Thanks \u2014 you\u2019re on the list.'; return; }
-    btn.disabled=true; msg.textContent='Adding you\u2026';
-    fetch('https://join.micksfairdinkumai.com/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({email:email,source:f.dataset.source})})
-      .then(function(r){return r.json().catch(function(){return {ok:r.ok};});})
-      .then(function(d){
-        if(d && d.ok){ msg.textContent='Thanks \u2014 you\u2019re on the list.'; f.email.value=''; }
-        else { msg.textContent=(d && d.error)?d.error:'Something went wrong. Try again.'; btn.disabled=false; }
-      })
-      .catch(function(){ msg.textContent='Could not reach the server. Try again shortly.'; btn.disabled=false; });
-  });
-})();
-</script>
+<script src="assets/mc-shell.js"></script>
 </body>
 </html>

@@ -89,7 +89,10 @@ RFC 5545, CRLF line endings, folded at 75 octets without splitting a character. 
 ## Tests
 
 ```sh
-cd tool && node --test
+npm install   # once: axe-core, the only dev dependency
+npm test      # the whole site: tool/ and tests/
 ```
 
-`interop.test.js` covers contacts parsing, matching and merging, and calendar output (structural RFC 5545 checks, folding, leap days). `planner.test.js` covers the core (dates, reasons, plan, prep, import and export). `keepintouch.test.js` keeps the v1 behavior. `no_drift.test.js` checks the page loads the tested module and makes no network calls. `e2e.test.js` drives the real page in Chromium through Playwright, and skips when Playwright is not installed.
+`cd tool && node --test` still runs the tool's own tests alone.
+
+`interop.test.js` covers contacts parsing, matching and merging, and calendar output (structural RFC 5545 checks, folding, leap days). `planner.test.js` covers the core (dates, reasons, plan, prep, import and export). `keepintouch.test.js` keeps the v1 behavior. `no_drift.test.js` checks the page loads the tested module and makes no network calls. `e2e.test.js` drives the real page in Chromium through Playwright, and skips when Playwright is not installed. `openers.test.js` pins every branch of the draft opener builder and its house style. At the root, `tests/shell.test.js` checks every page uses the shared shell, and `tests/a11y.e2e.test.js` runs axe-core (WCAG 2.1 A and AA plus best practices) on the home page and every tool tab at 390 and 1280 pixels, light and dark.

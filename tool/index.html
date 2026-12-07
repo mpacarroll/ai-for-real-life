@@ -20,109 +20,8 @@
 <meta name="twitter:image" content="https://mpacarroll.github.io/ai-for-real-life/assets/og-image.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Keep in Touch: Life Systems", "description": "Keep in touch with the people who matter, on a rhythm you choose. A private weekly plan with reasons, notes, dates and conversation prep. Stays on your device.", "url": "https://mpacarroll.github.io/ai-for-real-life/tool/"}</script>
 
+<link rel="stylesheet" href="../assets/mc-shell.css">
 <style>
-  /* Mick Cairn house look (2026-10-07 mockup, approved 2026-10-08): charcoal and cairn stone carry the page,
-     green is the accent, ochre is the tartan's second thread. Fonts are self-hosted in ../assets/fonts. */
-  @font-face{font-family:"Young Serif";src:url("../assets/fonts/young-serif-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
-  @font-face{font-family:"Atkinson Hyperlegible";src:url("../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
-  @font-face{font-family:"Atkinson Hyperlegible";src:url("../assets/fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
-  :root{
-    --char:#2b2e33; --ochre:#d08a2c; --green:#1d6b44; --green-deep:#14502f;
-    --stone:#e7e5e0; --sheet:#fbfaf7; --card:#ffffff; --ink:#1f2124; --muted:#5d5f63; --line:#d6d3cc;
-    --on-char:#efe6d2;
-    --display:"Young Serif",Georgia,"Times New Roman",serif;
-    --sans:"Atkinson Hyperlegible",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
-    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
-    color-scheme:light dark;
-  }
-  @media (prefers-color-scheme:dark){:root{
-    --ochre:#e09a3c; --green:#5bb585; --green-deep:#7cc9a0;
-    --stone:#121315; --sheet:#1b1d20; --card:#202327; --ink:#ecebe7; --muted:#a5a6a8; --line:#33363b;
-  }}
-  *{box-sizing:border-box}
-  [hidden]{display:none!important}
-  body{margin:0;font-family:var(--sans);background:var(--sheet);color:var(--ink);line-height:1.55;font-size:17px;-webkit-font-smoothing:antialiased}
-  a{color:var(--green)}
-  :focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
-  .wrap{max-width:1120px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
-
-  /* the cloth: text sits on solid charcoal, the tartan is a selvedge band with nothing on it */
-  .mc-top{background:var(--char);color:var(--on-char)}
-  .mc-top::after{content:"";display:block;height:26px;background-color:var(--char);border-top:2px solid var(--ochre);
-    background-image:
-      repeating-linear-gradient(90deg,rgba(0,0,0,.32) 0 14px,transparent 14px 40px),
-      repeating-linear-gradient(0deg,rgba(0,0,0,.32) 0 14px,transparent 14px 40px),
-      repeating-linear-gradient(90deg,transparent 0 24px,rgba(208,138,44,.8) 24px 28px,transparent 28px 40px),
-      repeating-linear-gradient(0deg,transparent 0 24px,rgba(208,138,44,.8) 24px 28px,transparent 28px 40px),
-      repeating-linear-gradient(90deg,transparent 0 33px,rgba(46,140,92,.9) 33px 35px,transparent 35px 40px)}
-  .mc-bar{display:flex;align-items:center;gap:14px;min-height:64px}
-  .mc-mark{display:flex;align-items:center;gap:10px;color:var(--on-char);text-decoration:none;margin-right:auto}
-  .mc-mark svg{flex:none}
-  .mc-mark b{display:block;font-family:var(--display);font-weight:400;font-size:1.25rem;line-height:1.1}
-  .mc-mark small{display:block;font-family:var(--mono);font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;opacity:.8}
-  .mc-all{color:var(--on-char);text-decoration:none;font-size:.92rem;opacity:.9}
-  .mc-all:hover{opacity:1;text-decoration:underline}
-
-  header.intro{padding:34px 0 4px}
-  h1{font-family:var(--display);font-weight:400;font-size:clamp(2rem,4.4vw,2.7rem);line-height:1.08;margin:0 0 .25em;color:var(--ink);text-wrap:balance}
-  h3{font-family:var(--display);font-weight:400}
-  .lede{color:var(--muted);max-width:64ch;margin:0}
-  .hint{font-weight:400;color:var(--muted);font-size:.86rem}
-
-  .tabs{display:flex;gap:2px;flex-wrap:wrap;margin:22px 0 0;border-bottom:1px solid var(--line)}
-  .tab{background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;color:var(--muted);padding:10px 14px;font:inherit;font-weight:700;font-size:.94rem;cursor:pointer}
-  .tab:hover{color:var(--ink)}
-  .tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--green)}
-
-  /* a panel is the form, with its result beside it on wide screens and above it on a phone */
-  .panel{display:none;padding:20px 0 8px}
-  .panel.on{display:flex;flex-direction:column}
-  .panel>.out{order:-1;margin:0 0 18px}
-  .panel>.ex{order:-2;margin-bottom:12px}
-  .panel .btn{align-self:flex-start;justify-self:start}
-  @media (max-width:480px){.tab{padding:10px 9px;font-size:.88rem}}
-  @media (min-width:900px){
-    .panel.on{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);column-gap:36px;align-content:start}
-    .panel.on>*{grid-column:1}
-    .panel.on>.out{grid-column:2;grid-row:1 / span 40;margin:0;align-self:start}
-  }
-  .ex{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.88rem;color:var(--muted);margin:0 0 4px}
-  .ex .tag,.tag{font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--green)}
-  .ex .tag{background:color-mix(in srgb,var(--green) 14%,transparent);padding:3px 7px;border-radius:3px}
-  .ex button{background:none;border:0;padding:0;font:inherit;color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-color:var(--green);text-underline-offset:3px;cursor:pointer}
-
-  label{display:block;font-weight:700;margin:14px 0 5px;font-size:.95rem}
-  input,textarea,select{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:6px;background:var(--stone);color:var(--ink);font:inherit}
-  input:focus,textarea:focus,select:focus{outline:2px solid var(--green);outline-offset:1px;border-color:var(--green)}
-  textarea{min-height:84px;resize:vertical}
-  .btn{display:inline-block;background:var(--char);color:var(--on-char);border:0;border-bottom:3px solid var(--green);padding:12px 20px;border-radius:6px;font:inherit;font-weight:700;cursor:pointer;margin-top:18px;text-decoration:none}
-  .btn:hover{background:#1c1e22}
-  @media (prefers-color-scheme:dark){.btn{background:#3a3e44}.btn:hover{background:#464a51}}
-  .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);border-bottom-width:3px}
-
-  .out{display:none;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--green);border-radius:8px;padding:18px 20px;box-shadow:0 14px 34px -24px rgba(20,20,22,.5);min-width:0}
-  .out.on{display:block}
-  .out h3{font-size:1.25rem;margin:.1em 0 .5em}
-  pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--stone);border:1px solid var(--line);border-radius:6px;padding:12px 14px;font-family:var(--mono);font-size:.84rem;margin:0 0 10px}
-  .copy{background:var(--ochre);color:#1d1305;border:0;padding:9px 15px;border-radius:6px;font:inherit;font-weight:700;cursor:pointer}
-  ul.check{padding-left:0;list-style:none;margin:.4em 0 0}
-  ul.check li{padding:6px 0 6px 26px;position:relative}
-  ul.check li::before{content:"\2713";position:absolute;left:0;color:var(--green);font-weight:700}
-
-  /* funnel CTA, shared across tools */
-  .mc-cta{margin:40px 0 8px;padding:24px 0 0;border-top:1px solid var(--line)}
-  .mc-cta h3{font-size:1.25rem;margin:0 0 4px}
-  .mc-cta p{margin:0 0 12px;color:var(--muted);font-size:.95rem}
-  .mc-form{display:flex;gap:8px;flex-wrap:wrap;margin:0;max-width:520px}
-  .mc-form input[type=email]{flex:1;min-width:200px}
-  .mc-form button{background:var(--char);color:var(--on-char);border:0;border-bottom:3px solid var(--green);padding:10px 18px;border-radius:6px;font:inherit;font-weight:700;cursor:pointer}
-  @media (prefers-color-scheme:dark){.mc-form button{background:#3a3e44}}
-  .mc-hp{position:absolute;left:-9999px;width:1px;height:1px}
-  .mc-msg{width:100%;margin:8px 0 0;font-size:.9rem;font-weight:700;color:var(--green)}
-  .mc-more{margin:12px 0 0;font-size:.95rem}
-  .mc-more a{font-weight:700}
-  footer{color:var(--muted);font-size:.86rem;padding:28px 0 56px}
-
   /* Keep in Touch planner */
   :root{--soon:#8a5a12}
   @media (prefers-color-scheme:dark){:root{--soon:#e9b46a}}
@@ -144,7 +43,7 @@
   .example-box p{margin:6px 0}
   .example-box .acts{margin-top:10px}
   .day{margin:0 0 18px}
-  .day h4{font-family:var(--mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+  .day h3{font-family:var(--mono);font-weight:700;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
   .item{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:8px;padding:12px 14px;margin:0 0 10px}
   .item.quiet{border-left-color:var(--line)}
   .item-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -166,7 +65,7 @@
   .small{background:transparent;color:var(--ink);border:1.5px solid var(--line);border-radius:6px;padding:6px 11px;font:inherit;font-size:.86rem;font-weight:700;cursor:pointer;white-space:nowrap;width:auto}
   .small.primary{background:var(--char);color:var(--on-char);border-color:var(--char)}
   @media (prefers-color-scheme:dark){.small.primary{background:#3a3e44;border-color:#3a3e44}}
-  .small.danger{color:var(--ochre)}
+  .small.danger{color:var(--soon)}
   select.small{padding:6px 8px}
   #people-list,#dates-list{list-style:none;padding:0;margin:0}
   #people-list li,#dates-list li{border-bottom:1px solid var(--line)}
@@ -220,6 +119,7 @@
   <a class="mc-all" href="https://mpacarroll.github.io/ai-mick/#tools">All tools</a>
 </div></header>
 <div class="wrap">
+<main id="main">
   <header class="intro">
     <h1>Keep in Touch</h1>
     <p class="lede">The people who matter, on a rhythm you choose. Each week it suggests a few hellos and
@@ -237,6 +137,7 @@
   </div>
 
   <section class="panel-wrap" role="tabpanel" id="panel-week" aria-labelledby="tab-week">
+    <h2 class="sr-only">This week</h2>
     <div class="example-box" id="week-example" hidden>
       <p class="ex"><span class="tag">Example</span>This is what a week looks like with a few people in it.</p>
       <p>Add the people you keep meaning to reach. Give each a rhythm that feels generous, not guilt-inducing.</p>
@@ -259,6 +160,7 @@
   </section>
 
   <section class="panel-wrap" role="tabpanel" id="panel-people" aria-labelledby="tab-people" hidden>
+    <h2 class="sr-only">People</h2>
     <div id="people-main" class="people-grid">
       <form id="add" class="card" novalidate>
         <h3>Add someone</h3>
@@ -277,12 +179,14 @@
   </section>
 
   <section class="panel-wrap" role="tabpanel" id="panel-dates" aria-labelledby="tab-dates" hidden>
+    <h2 class="sr-only">Dates</h2>
     <p class="meta">Birthdays, anniversaries and other dates in the next 60 days. Dates within a week also show up on This week, on their day.</p>
     <p><button class="small" id="ics-dates-top" type="button">Add all dates to my calendar</button></p>
     <ul id="dates-list"></ul>
   </section>
 
   <section class="panel-wrap" role="tabpanel" id="panel-data" aria-labelledby="tab-data" hidden>
+    <h2 class="sr-only">Your data</h2>
     <div class="card" id="recovery" hidden>
       <h3>Recovered data</h3>
       <p>Saved data on this device could not be read, so the tool started fresh. The unreadable copy is kept here so nothing is lost.</p>
@@ -345,8 +249,8 @@
     </div>
   </section>
 
-  <section class="mc-cta">
-    <h3>One useful thing a week</h3>
+  <section class="mc-cta" aria-labelledby="mc-cta-h">
+    <h2 id="mc-cta-h">One useful thing a week</h2>
     <p>Free tools and plain-language AI. No hype, nothing to sell you first.</p>
     <form class="mc-form" data-source="keep-in-touch" novalidate>
       <input type="email" name="email" placeholder="you@example.com" aria-label="Your email address" required>
@@ -356,6 +260,7 @@
     </form>
     <p class="mc-more"><a href="https://mpacarroll.github.io/ai-mick/">See all the free tools &rarr;</a></p>
   </section>
+</main>
   <footer>
     New here? Read <a href="../skills/start-with-one.md">Start With One Skill</a>, or the
     <a href="../skills/keep-in-touch.md">Keep in Touch skill</a>. Made by Mick.
@@ -368,26 +273,6 @@
 <script src="fixtures.js"></script>
 <script src="app.js"></script>
 
-<script>
-(function(){
-  var f=document.querySelector('.mc-form'); if(!f) return;
-  f.addEventListener('submit',function(e){
-    e.preventDefault();
-    var msg=f.querySelector('.mc-msg'), btn=f.querySelector('button');
-    var email=(f.email.value||'').trim();
-    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ msg.textContent='Please enter a valid email.'; return; }
-    if(f.website.value){ msg.textContent='Thanks, you\u2019re on the list.'; return; }
-    btn.disabled=true; msg.textContent='Adding you\u2026';
-    fetch('https://join.micksfairdinkumai.com/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({email:email,source:f.dataset.source})})
-      .then(function(r){return r.json().catch(function(){return {ok:r.ok};});})
-      .then(function(d){
-        if(d && d.ok){ msg.textContent='Thanks, you\u2019re on the list.'; f.email.value=''; }
-        else { msg.textContent=(d && d.error) ? d.error : 'Something went wrong. Try again.'; btn.disabled=false; }
-      })
-      .catch(function(){ msg.textContent='Could not reach the server. Try again shortly.'; btn.disabled=false; });
-  });
-})();
-</script>
+<script src="../assets/mc-shell.js"></script>
 </body>
 </html>
