@@ -40,6 +40,7 @@ DATA_DIR = os.environ.get("ENGINE_DATA_DIR", os.path.join(HERE, "..", "..", "per
 STATE_PATH = os.path.join(DATA_DIR, "state.json")
 CONFIG_PATH = os.path.join(HERE, "config.json")
 TEMPLATE_PATH = os.path.join(HERE, "template.html")
+PAGES_TEMPLATE_PATH = os.path.join(HERE, "template_pages.html")
 FONT_PATH = os.path.join(HERE, "assets", "fraunces-latin-600.woff2")
 
 BASIS_RE = re.compile(r"^(confirmed: .+|per Otto.*|per Penny.*|unclear.*|unknown)$")
@@ -524,6 +525,9 @@ def render(inputs, state, cfg, today, report):
     headline = inputs.get("headline") or default_headline(events, inputs.get("plan"), cfg)
     acts_html = "".join(f'    <div class="act"><b>{a}</b><p>{esc(s)}</p></div>\n' for a, s in acts)
 
+    if cfg.get("layout") == "pages":
+        return render_pages(inputs, cfg, today, font, headline, terrain, acts_html, rev_html, kit_html, loops_html, quiet)
+
     page = (
         tpl.replace("{{FONT}}", font)
         .replace("{{TITLE}}", f"{today:%A} {today.day} {today:%B}, morning brief")
@@ -537,6 +541,50 @@ def render(inputs, state, cfg, today, report):
         .replace("{{QUIET}}", quiet)
     )
     return page
+
+
+def render_pages(inputs, cfg, today, font, headline, terrain, acts_html, rev_html, kit_html, loops_html, quiet):
+    """The pages layout: a swipeable deck of numbered pages, modeled on a
+    home-systems carousel. Same data and the same rules as the classic page;
+    only the arrangement changes. A page with nothing to say is left out."""
+    tpl = open(PAGES_TEMPLATE_PATH).read()
+    pages = []
+    daydate = ordinal_day(today) + " &middot; " + esc(cfg.get("place", "New York"))
+    pages.append((
+        "Handover",
+        f'<div class="daydate">{daydate}</div>\n<h1>{esc(headline)}</h1>\n{terrain}\n<div class="acts">\n{acts_html}</div>',
+    ))
+    if rev_html or kit_html:
+        pages.append(("Today's reset", rev_html + kit_html))
+    week = inputs.get("week") or []
+    if week:
+        rows = "".join(
+            f'<div class="d">{esc(w.get("day", ""))}</div><div class="l">{esc(w.get("line", ""))}</div>' for w in week
+        )
+        wb = inputs.get("week_basis", "")
+        if not BASIS_RE.match(wb):
+            raise SystemExit("week needs a week_basis tag")
+        pages.append(("The week", f'<h3>The week ahead</h3>\n<div class="week">{rows}</div>\n<p class="sn" style="margin-top:22px"><span class="src">{esc(wb)}</span></p>'))
+    if quiet:
+        pages.append(("Clocks and renewals", f'<h3>Clocks and renewals</h3>\n{quiet}'))
+    if loops_html:
+        pages.append(("Upkeep", loops_html))
+    total = len(pages)
+    body = ""
+    dots = ""
+    for i, (name, inner) in enumerate(pages, 1):
+        hint = '<p class="hint">Swipe or use the arrow keys for the next page.</p>' if i == 1 and total > 1 else ""
+        body += (
+            f'<section class="pg" id="p{i}"><div class="card">'
+            f'<div class="pgh"><span>{i:02d} / {total:02d}</span><b>{esc(name)}</b></div>\n{inner}\n{hint}</div></section>\n'
+        )
+        dots += f'<a href="#p{i}" aria-label="{esc(name)}"></a>'
+    return (
+        tpl.replace("{{FONT}}", font)
+        .replace("{{TITLE}}", f"{today:%A} {today.day} {today:%B}, morning brief")
+        .replace("{{PAGES}}", body)
+        .replace("{{DOTS}}", dots)
+    )
 
 
 def default_headline(events, plan, cfg):

@@ -216,6 +216,22 @@ class RenderTests(unittest.TestCase):
         self.assertIn("Laundry, then the race at 4", page)
         self.assertLessEqual(len(r["rendered"]), CFG["max_open_loops"])
 
+    def test_pages_layout_numbers_pages_and_needs_week_basis(self):
+        inp = json.load(open(os.path.join(HERE, "fixture-input.json")))
+        cfg = dict(CFG, layout="pages")
+        page = bb.render(inp, {"items": {}, "kit": {}}, cfg, TODAY, report())
+        self.assertIn("01 / 0", page)
+        self.assertIn("Handover", page)
+        self.assertNotIn("{{", page)
+        self.assertEqual(page.count("<div"), page.count("</div>"))
+        self.assertNotIn("The week", page)
+        inp2 = dict(inp, week=[{"day": "Mon", "line": "Work"}])
+        with self.assertRaises(SystemExit):
+            bb.render(inp2, {"items": {}, "kit": {}}, cfg, TODAY, report())
+        inp3 = dict(inp2, week_basis="confirmed: calendar, Oct 25")
+        page3 = bb.render(inp3, {"items": {}, "kit": {}}, cfg, TODAY, report())
+        self.assertIn("The week ahead", page3)
+
 
 if __name__ == "__main__":
     unittest.main()
